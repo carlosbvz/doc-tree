@@ -12,7 +12,7 @@ export function ItemsTree({ data }: Readonly<{ data: FolderData[] }>) {
   }
 
   return (
-    <Box>
+    <Box data-testid="tree-container">
       {data?.map((item) => (
         <TreeItemFactory item={item} key={item.id} />
       ))}

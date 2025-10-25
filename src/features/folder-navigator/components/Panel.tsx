@@ -4,12 +4,13 @@ import { useReducer } from "react";
 import { ItemsTree } from "./Tree";
 import { useFolderContext } from "../FolderNavigationContext";
 import {AddPanel} from './AddPanel'
+import { DetailPanel } from './DetailPanel'
 
 export function NavPanel() {
   const [isOpen, toggleIsOpen] = useReducer((state) => {
     return !state;
   }, true);
-  const {data} = useFolderContext()
+  const {data, selectedItem} = useFolderContext()
 
   return (
     <Box
@@ -34,10 +35,13 @@ export function NavPanel() {
       <AddPanel />
 
       {/* Content Section */}
-      <Box
-        
-      >
+      <Box>
         <ItemsTree data={data} />
+      </Box>
+
+      {/* Detail Panel Section */}
+      <Box sx={{ mt: 2,mr: 2 }}>
+        <DetailPanel selectedItem={selectedItem} />
       </Box>
 
       {/* Footer Section */}
